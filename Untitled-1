@@ -1,0 +1,29 @@
+Here is the text-based breakdown of the issues found in your project files, specifically highlighting the file names and the problems associated with them. No code has been modified:
+
+1. Unimplemented Code & Silent Error Handling (pass)
+Several files have exceptions being silently ignored or functions left completely empty using pass. This will suppress errors from showing up when the feature crashes, making it very hard to debug later. Affected Files:
+
+tests/e2e/test_api_endpoints.py (Contains multiple empty blocks)
+5-HuggingFace/app.py
+5-HuggingFace/backup/v1/app.py
+5-HuggingFace/backup/v2/app.py
+5-HuggingFace/notebook/local/chatbot.ipynb
+2-Data/2-Data.ipynb
+11-Medicine-Scanner/scanner.py (Missing function implementations)
+12-MetaEngine-Nearby/12-deploy/hf-space-template/app.py
+6-FineTunning/Fine_Tunning_Medical_Mind_Llama3.ipynb
+2. Incomplete Code Execution (TODOs)
+Parts of the logic haven't been completed and are marked for future development. These could break functionality if users hit these paths. Affected File:
+
+3-Modeling/3_4-Generative.ipynb: Missing the logic to handle cases where the user doesn't provide IDs on the collection.
+3. Debugging Statements Left Over
+console.log statements have been left behind in scripts. While this is fine during development, it can clutter standard output during deployment. Affected Files:
+
+web/scripts/verify-deployment.js
+web/scripts/demo.js
+4. Poor Handling of Sensitive Data in Frontend logic
+The API is currently relying on checking against hardcoded dummy masked passwords (like '••••••••') when processing smtp logic securely. Affected File:
+
+9-HuggingFace-Global/app/api/admin/config/route.ts
+These are the primary issues present clearly tied to the file files structure. Let me know if you would like me to fix any of these.
+

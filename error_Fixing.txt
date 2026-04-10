@@ -1,0 +1,34 @@
+To fix these issues properly without modifying your code directly right now, here is a clear text-based guide on how you can manually address each one:
+
+1. Fixing Unimplemented Code & Silent Error Handling (pass)
+When pass is used inside an except block, it means errors are caught but hidden. If something crashes, you won't know why.
+
+How to Fix: Instead of just writing pass, you should log the error so you can debug it later.
+In Python: Replace pass with a logging statement or print statement. For example:
+python
+except Exception as e:
+    print(f"Error occurred: {e}") 
+    # Or even better, use the python logging module:
+    # logging.error(f"Error occurred: {e}")
+If a function is totally empty with just pass, either write the logic it needs to perform, or raise an error saying it's incomplete so other developers know (e.g., raise NotImplementedError("This logic is not done yet")).
+2. Fixing Incomplete Code (TODOs)
+In 3-Modeling/3_4-Generative.ipynb, there is a missing fallback case for collections with missing IDs.
+
+How to Fix: You need to add a safe "fallback" condition. For that specific file, if the user doesn't provide IDs, you should default to generating a new unique ID (like using Python's uuid library) or return a polite error message to the user saying "Collection ID is required."
+3. Fixing Debugging Statements (console.log)
+Having console.log in files like web/scripts/verify-deployment.js and demo.js can clutter the terminal in production servers and expose internal state.
+
+How to Fix:
+Option 1: Simply delete or comment out the console.log lines if you no longer need them.
+Option 2: If you need logging for production, replace them with proper structured logging (like pino or winston in JavaScript), or wrap them in an environment check so they only run locally:
+javascript
+if (process.env.NODE_ENV !== 'production') {
+    console.log(message);
+}
+4. Fixing Poor Handling of Sensitive Data (Passwords)
+In 9-HuggingFace-Global/app/api/admin/config/route.ts, the code relies on checking for the exact dummy string '••••••••' to know if a password should be updated or ignored. This is an insecure design pattern.
+
+How to Fix:
+Never send the existing password (even masked) back to the frontend.
+When the frontend wants to update settings, send a specific boolean flag or field like isPasswordUpdating: true along with the new password.
+In the backend (route.ts), check if the physical password field coming from the request actually exists and has length > 0. If it is empty, skip updating the password field in the database. Don't rely on matching exact dot-characters to make backend decisio
